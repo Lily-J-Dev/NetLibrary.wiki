@@ -209,5 +209,6 @@ void NetClient::input()
 Note that unlike before where the message was a vector<char>, this time we are sending a char* and its length, both work the same way but in this case using char* saves the unnecessary creation of a new vector.
 
 ### Conclusion
-With the client and server both setup, we can now launch a server first, then as many clients as we like thereafter and start chatting, with ourselves at least.
+With the client and server both setup, we can now launch a server first, then as many clients as we like thereafter and start chatting!
+
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/ChatRoomExample.png)
