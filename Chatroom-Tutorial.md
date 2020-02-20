@@ -1,4 +1,4 @@
-This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another.
+This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another. The boilerplate code and clion project can be found in the root of this repository in [ChatRoom.zip](https://github.com/Halichoerus/NetLibrary/blob/master/ChatRoom.zip).
 
 # Thread safe printing
 Before work starts on the server, it is worth considering how the text messages are going to be printed to the console. We could use cout but there is an issue using cout in multi-threaded programs. To circumvent this, let’s create a thread safe version of a string printing class that can use cout accordingly.
