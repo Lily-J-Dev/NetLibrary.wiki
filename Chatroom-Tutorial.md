@@ -122,7 +122,7 @@ case NetworkEvent::EventType::MESSAGE:
 ```
 
 # Creating The Client
-The process for setting up the client is much the same. The client is started by calling ConnectToIP(), passing in the ip of the server as well as the port.
+The process for setting up the client is much the same. The client is started by calling ConnectToIP(), passing in the ip of the server as well as the port. Note that this function will block until connected, or failed to connect.
 #### NetClient.cpp
 ```
 void NetClient::connect()
@@ -130,9 +130,9 @@ void NetClient::connect()
     client.ConnectToIP("localhost", 8888);
 }
 ```
-Note that the connect() function will block until connected, or failed to connect.
 
-Then we create a message pump in the same way as the server.
+
+Then we create a message pump in the same way as the server:
 #### NetClient.cpp
 ```
 void NetClient::run()
