@@ -3,7 +3,7 @@ This page is a tutorial on how this library is used, it explains how to create a
 # Thread safe printing
 Before work starts on the server, it is worth considering how the text messages are going to be printed to the console. We could use cout but there is an issue using cout in multi-threaded programs. To circumvent this, let’s create a thread safe version of a string printing class that can use cout accordingly.
 
-Create a new class named Printer and store it in the common project source folder. To enable ease of use, the class will inherit from std::ostringstream, allowing it to support the basic string stream operators. 
+Inside the shared folder there is a Printer class. To enable ease of use, this class inherits from std::ostringstream, allowing it to support the basic string stream operators. 
 
 The class will also need to provide a static mutex. This single instance of the mutex is shared among all instances of the class allowing access to cout to be locked when in use.
 
