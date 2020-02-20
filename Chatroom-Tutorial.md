@@ -41,7 +41,7 @@ std::mutex Printer::cout_mtx{};
 Remember, the mutex is static so must be given a definition outside of the class declaration. Place it at the bottom of the CPP file.
 
 # Creating The Server
-To begin the server must be started up, this is as simple as calling the Start() method on the netlib::ServerConnection object, passing it a port to open. Once this has been called the server can start receiving incoming connection requests from clients and messages from already connected ones. 
+To begin the server must be booted up, this is as simple as calling the Start() method on the netlib::ServerConnection object, passing it a port to open. Once this has been called, the server can start receiving incoming connection requests from clients and messages from already connected ones. 
 #### NetServer.cpp
 ```
 void NetServer::start()
@@ -112,7 +112,7 @@ case NetworkEvent::EventType::ONDISCONNECT:
     break;
 }
 ```
-As this example is for a simple chatroom, all MESSAGE events are going to be user typed messages, so we want to echo any received message events back to all clients, excluding from the one who sent it. The server sends messages using the SendMessageTo…() methods, either to a single client, all clients or all clients excluding one, the latter of which we will be using for this example.
+As this example is for a simple chatroom, all MESSAGE events are going to be user typed messages, so we want to echo any received message events back to all clients, excluding from the one who sent it. Messages are sent using the SendMessageTo…() methods, either to a single client, all clients or all clients excluding one, the latter of which we will be using for this example.
 ```
 case NetworkEvent::EventType::MESSAGE:
 {
@@ -122,7 +122,7 @@ case NetworkEvent::EventType::MESSAGE:
 ```
 
 # Creating The Client
-The process for setting up the client is much the same: the client is started by calling ConnectToIP(), passing in the ip of the server as well as the port.
+The process for setting up the client is much the same. The client is started by calling ConnectToIP(), passing in the ip of the server as well as the port.
 #### NetClient.cpp
 ```
 void NetClient::connect()
@@ -148,19 +148,14 @@ void NetClient::run()
             {
                 case NetworkEvent::EventType::ONCONNECT:
                 {
-                    Printer() << "Connected to the server!" << std::endl;
-                    std::thread tr(&NetClient::input, this);
-                    tr.detach();
                     break;
                 }
                 case NetworkEvent::EventType::ONDISCONNECT:
                 {
-                    Printer() << "Disconnected from server! Shutting down..." << std::endl;
                     break;
                 }
                 case NetworkEvent::EventType::MESSAGE:
                 {
-                    Printer() << event.data.data() << std::endl;
                     break;
                 }
             }
@@ -187,7 +182,7 @@ case NetworkEvent::EventType::ONDISCONNECT:
     break;
 }
 ```
-A ONCONNECT event is triggered when the client has successfully connected to the server and is ready to send messages, so once this happens we can start taking user input to let them chat. To get this input the easiest method is using the standard library cin and getline, but because these are thread-blocking they will need to be run on a new thread otherwise the entire application will freeze while it waits for user input.
+When a ONCONNECT event is triggered that means the client has successfully connected to the server and is ready to send messages, so once this happens we can start taking user input to let them chat. To get this input the easiest method is using the standard library cin and getline, but because these are thread-blocking they will need to be run on a new thread otherwise the entire application will freeze while it waits for user input.
 ```
 case NetworkEvent::EventType::ONCONNECT:
 {
@@ -197,7 +192,7 @@ case NetworkEvent::EventType::ONCONNECT:
     break;
 }
 ```
-Now the new thread can continually check for user input and send it off to the server, 
+Now the new thread can continually check for user input and send it off to the server, we can also prefix the message with the clients UID so it shows up in chat who sent what.
 #### NetClient.cpp
 ```
 void NetClient::input() 
