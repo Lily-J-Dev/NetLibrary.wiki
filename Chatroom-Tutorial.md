@@ -54,6 +54,7 @@ To actually read network events the server will need a message pump, which will 
 * ONCONNECT - Called once for every new client that connects to the server.
 * ONDISCONNECT - Called once for every client that disconnected form the server.
 * MESSAGE - Called once for each message sent on a connecting client. This event type will also contain the data that was sent from the client.
+
 (All Events on the server will contain the unique client ID of who sent the message.)
 
 #### NetServer.cpp
