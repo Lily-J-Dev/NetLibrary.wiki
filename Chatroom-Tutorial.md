@@ -1,4 +1,4 @@
-This page is a tutorial on how this library is used, this is done by explain the steps to create a simple chatroom. 
+This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another.
 
 # Thread safe printing
 Before work starts on the server, it is worth considering how the text messages are going to be printed to the console. We could use cout but there is an issue using cout in multi-threaded programs. To circumvent this, let’s create a thread safe version of a string printing class that can use cout accordingly.
@@ -49,11 +49,12 @@ void NetServer::start()
     server.Start(8888);
 }
 ```
-To actually read network events the server will need a message pump, which will loop through and read all NetworkEvents in the queue. These can be reteived from the server with GetNetworkEvents(), which will return a queue of every new event since the functions last call. Lastly the events in queue can then be processed depending on their type, which can be done via a switch statement. Events on the server will contain the unique client ID of who sent the message. The three events we will be looking at for now are:
+To actually read network events the server will need a message pump, which will loop through and read all NetworkEvents in the queue. These can be reteived from the server with GetNetworkEvents(), which will return a queue of every new event since the functions last call. The events in queue can then be processed depending on their type, which can be done via a switch statement. The three events we will be looking at for now are:
 
 * ONCONNECT - Called once for every new client that connects to the server.
 * ONDISCONNECT - Called once for every client that disconnected form the server.
 * MESSAGE - Called once for each message sent on a connecting client. This event type will also contain the data that was sent from the client.
+(All Events on the server will contain the unique client ID of who sent the message.)
 
 #### NetServer.cpp
 ```
@@ -212,5 +213,5 @@ void NetClient::input()
 Note that unlike before where the message was a vector<char>, this time we are sending a char* and its length, both work the same way but in this case using char* saves the unnecessary creation of a new vector.
 
 ### Conclusion
-With the client and server both setup, we can now launch a server first, then as many clients as we like thereafter and start chatting, with ourselves at least. 
+With the client and server both setup, we can now launch a server first, then as many clients as we like thereafter and start chatting, with ourselves at least.
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/ChatRoomExample.png)
