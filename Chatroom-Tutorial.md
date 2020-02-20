@@ -40,10 +40,16 @@ std::mutex Printer::cout_mtx{};
 ```
 Remember, the mutex is static so must be given a definition outside of the class declaration. Place it at the bottom of the CPP file.
 
-# Creating A Server
+# Creating The Server
 To begin the server must be started up, this is as simple as calling the Start() method on the netlib::ServerConnection object, passing it a port to open. Once this has been called the server can start receiving incoming connection requests from clients and messages from already connected ones. 
-
-To actually read network events the server will need a message pump, which can just a loop processing all NetworkEvents in the queue. These can be reteived from the server with GetNetworkEvents(), which will return a queue of every new event since the functions last call. Lastly the events in queue can then be processed depending on their type, which can be done via a switch statement. Events on the server will contain the unique client ID of who sent the message. The three events we will be looking at for now are:
+#### NetServer.cpp
+```
+void NetServer::start()
+{
+    server.Start(8888);
+}
+```
+To actually read network events the server will need a message pump, which will loop through and read all NetworkEvents in the queue. These can be reteived from the server with GetNetworkEvents(), which will return a queue of every new event since the functions last call. Lastly the events in queue can then be processed depending on their type, which can be done via a switch statement. Events on the server will contain the unique client ID of who sent the message. The three events we will be looking at for now are:
 
 * ONCONNECT - Called once for every new client that connects to the server.
 * ONDISCONNECT - Called once for every client that disconnected form the server.
@@ -51,25 +57,37 @@ To actually read network events the server will need a message pump, which can j
 
 #### NetServer.cpp
 ```
-std::queue<NetworkEvent> all_events = server.GetNetworkEvents();
-while(!all_events.empty())
+void NetServer::run()
 {
-    NetworkEvent& event = all_events.front();
-    switch (event.eventType)
-    {
-        case NetworkEvent::EventType::ONCONNECT:
-        {
-            break;
+    using namespace netlib;
+	// while server should not terminate
+	static bool terminate = false;
+	while (!terminate)
+	{
+	    std::queue<NetworkEvent> all_events = server.GetNetworkEvents();
+	    while(!all_events.empty())
+            {
+	        NetworkEvent& event = all_events.front();
+	        switch (event.eventType)
+                {
+                case NetworkEvent::EventType::ONCONNECT:
+                {
+                    break;
+                }
+                case NetworkEvent::EventType::ONDISCONNECT:
+                {
+                    break;
+                }
+                case NetworkEvent::EventType::MESSAGE:
+                {
+                    break;
+                }
+            }
+            all_events.pop();
         }
-        case NetworkEvent::EventType::ONDISCONNECT:
-        {
-            break;
-        }
-        case NetworkEvent::EventType::MESSAGE:
-        {
-            break;
-        }
+	std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
+    return;
 }
 ```
 
@@ -88,7 +106,7 @@ And we can do similar with ONDISCONNECT, although we no longer have access to th
 ```
 case NetworkEvent::EventType::ONDISCONNECT:
 {
-    Printer() << "Client " << event.senderId << " has disconnected.";
+    Printer() << "Client " << event.senderId << " has disconnected." << std::endl;
     break;
 }
 ```
@@ -100,3 +118,99 @@ case NetworkEvent::EventType::MESSAGE:
     break;
 }
 ```
+
+# Creating The Client
+The process for setting up the client is much the same: the client is started by calling ConnectToIP(), passing in the ip of the server as well as the port.
+#### NetClient.cpp
+```
+void NetClient::connect()
+{
+    client.ConnectToIP("localhost", 8888);
+}
+```
+Note that the connect() function will block until connected, or failed to connect.
+
+Then we create a message pump in the same way as the server.
+#### NetClient.cpp
+```
+void NetClient::run()
+{
+    using namespace netlib;
+	while (client.IsRunning())
+	{
+	    std::queue<NetworkEvent> all_events = client.GetNetworkEvents();
+            while(!all_events.empty())
+            {
+            NetworkEvent& event = all_events.front();
+            switch (event.eventType)
+            {
+                case NetworkEvent::EventType::ONCONNECT:
+                {
+                    Printer() << "Connected to the server!" << std::endl;
+                    std::thread tr(&NetClient::input, this);
+                    tr.detach();
+                    break;
+                }
+                case NetworkEvent::EventType::ONDISCONNECT:
+                {
+                    Printer() << "Disconnected from server! Shutting down..." << std::endl;
+                    break;
+                }
+                case NetworkEvent::EventType::MESSAGE:
+                {
+                    Printer() << event.data.data() << std::endl;
+                    break;
+                }
+            }
+            all_events.pop();
+        }
+	std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+    exiting = true;
+}
+```
+Any messages the client receives should be printed out.
+```
+case NetworkEvent::EventType::MESSAGE:
+{
+    Printer() << event.data.data() << std::endl;
+    break;
+}
+```
+If a ONDISCONNECT is received, then we will just shut the client down
+```
+case NetworkEvent::EventType::ONDISCONNECT:
+{
+    Printer() << "Disconnected from server! Shutting down..." << std::endl;
+    break;
+}
+```
+A ONCONNECT event is triggered when the client has successfully connected to the server and is ready to send messages, so once this happens we can start taking user input to let them chat. To get this input the easiest method is using the standard library cin and getline, but because these are thread-blocking they will need to be run on a new thread otherwise the entire application will freeze while it waits for user input.
+```
+case NetworkEvent::EventType::ONCONNECT:
+{
+    Printer() << "Connected to the server!" << std::endl;
+    std::thread tr(&NetClient::input, this);
+    tr.detach();
+    break;
+}
+```
+Now the new thread can continually check for user input and send it off to the server, 
+#### NetClient.cpp
+```
+void NetClient::input() 
+{
+    while (!exiting) 
+    {
+        std::string input;
+        std::getline(std::cin, input);
+        input = std::to_string(client.GetUID()) + ": " + input;
+        client.SendMessageToServer(input.c_str(), input.size() + 1);
+    }
+}
+```
+Note that unlike before where the message was a vector<char>, this time we are sending a char* and its length, both work the same way but in this case using char* saves the unnecessary creation of a new vector.
+
+### Conclusion
+With the client and server both setup, we can now launch a server first, then as many clients as we like thereafter and start chatting, with ourselves at least. 
+![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/ChatRoomExample.png)
