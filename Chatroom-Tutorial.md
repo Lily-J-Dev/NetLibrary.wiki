@@ -1,4 +1,8 @@
-This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another. The boilerplate code and clion project can be found in the root of this repository in [ChatRoom.zip](https://github.com/Halichoerus/NetLibrary/blob/master/ChatRoom.zip).
+This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another. The boilerplate code and clion project can be found in the root of this repository in [ChatRoom.zip](https://github.com/Halichoerus/NetLibrary/blob/master/ChatRoom.zip). If the project can't find any of the letlib includes, then follow these steps:
+1. In Clion go to Tools>CMake>Unload CMake Project.
+2. Open the CMakeLists.txt in the root directory of the project.
+3. Click Load CMake project on the blue bar that should appear at the top of the screen.
+4. Wait for CMake to reload and it should work.
 
 # Thread safe printing
 Before work starts on the server, it is worth considering how the text messages are going to be printed to the console. We could use cout but there is an issue using cout in multi-threaded programs. To circumvent this, let’s create a thread safe version of a string printing class that can use cout accordingly.
