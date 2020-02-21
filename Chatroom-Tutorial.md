@@ -115,7 +115,7 @@ case NetworkEvent::EventType::ON_DISCONNECT:
     break;
 }
 ```
-As this example is for a simple chatroom, all MESSAGE events are going to be user typed messages, so we want to echo any received message events back to all clients, excluding from the one who sent it. Messages are sent using the SendMessageTo…() methods, either to a single client, all clients or all clients excluding one, the latter of which we will be using for this example.
+As this example is for a simple chatroom, all MESSAGE events are going to be user typed messages, so we want to echo any received message events back to all clients (excluding the client that sent the message). Messages are sent using the SendMessageTo…() methods, either to a single client, all clients, or all clients excluding one, the latter of which we will be using for this example.
 ```
 case NetworkEvent::EventType::MESSAGE:
 {
