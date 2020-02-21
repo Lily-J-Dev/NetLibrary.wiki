@@ -76,11 +76,11 @@ void NetServer::run()
 	        NetworkEvent& event = all_events.front();
 	        switch (event.eventType)
                 {
-                case NetworkEvent::EventType::ONCONNECT:
+                case NetworkEvent::EventType::ON_CONNECT:
                 {
                     break;
                 }
-                case NetworkEvent::EventType::ONDISCONNECT:
+                case NetworkEvent::EventType::ON_DISCONNECT:
                 {
                     break;
                 }
@@ -96,9 +96,9 @@ void NetServer::run()
 }
 ```
 
-To see that everything is working we can print some info when the ONCONNECT event is triggered. Using the SenderID we can find out information about that connection by passing it to GetClientInfo() on the server, so lets print that out.
+To see that everything is working we can print some info when the ON_CONNECT event is triggered. Using the SenderID we can find out information about that connection by passing it to GetClientInfo() on the server, so lets print that out.
 ```
-case NetworkEvent::EventType::ONCONNECT:
+case NetworkEvent::EventType::ON_CONNECT:
 {
     ClientInfo info = server.GetClientInfo(event.senderId);
     Printer() << "New client " << info.name
@@ -107,9 +107,9 @@ case NetworkEvent::EventType::ONCONNECT:
     break;
 }
 ```
-And we can do similar with ONDISCONNECT, although we no longer have access to the ClientInfo, as the client is no longer connected to the server.
+And we can do similar with ON_DISCONNECT, although we no longer have access to the ClientInfo, as the client is no longer connected to the server.
 ```
-case NetworkEvent::EventType::ONDISCONNECT:
+case NetworkEvent::EventType::ON_DISCONNECT:
 {
     Printer() << "Client " << event.senderId << " has disconnected." << std::endl;
     break;
@@ -149,11 +149,11 @@ void NetClient::run()
             NetworkEvent& event = all_events.front();
             switch (event.eventType)
             {
-                case NetworkEvent::EventType::ONCONNECT:
+                case NetworkEvent::EventType::ON_CONNECT:
                 {
                     break;
                 }
-                case NetworkEvent::EventType::ONDISCONNECT:
+                case NetworkEvent::EventType::ON_DISCONNECT:
                 {
                     break;
                 }
@@ -179,7 +179,7 @@ case NetworkEvent::EventType::MESSAGE:
 ```
 If a ONDISCONNECT is received, then we will just shut the client down
 ```
-case NetworkEvent::EventType::ONDISCONNECT:
+case NetworkEvent::EventType::ON_DISCONNECT:
 {
     Printer() << "Disconnected from server! Shutting down..." << std::endl;
     break;
@@ -187,7 +187,7 @@ case NetworkEvent::EventType::ONDISCONNECT:
 ```
 When a ONCONNECT event is triggered that means the client has successfully connected to the server and is ready to send messages, so once this happens we can start taking user input to let them chat. To get this input the easiest method is using the standard library cin and getline, but because these are thread-blocking they will need to be run on a new thread otherwise the entire application will freeze while it waits for user input.
 ```
-case NetworkEvent::EventType::ONCONNECT:
+case NetworkEvent::EventType::ON_CONNECT:
 {
     Printer() << "Connected to the server!" << std::endl;
     std::thread tr(&NetClient::input, this);
