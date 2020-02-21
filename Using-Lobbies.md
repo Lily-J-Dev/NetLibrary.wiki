@@ -85,7 +85,7 @@ else if(input == "#getlobbies")
     std::cout << std::endl;
 }
 ```
-EXAMPLE 1 IMAGE
+![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample1.png)
 GetAllLobbies returns a vector of every open lobby, then each lobby object has a bunch of information about the lobby, as well as a vector that contains even more information about every client that is currently connected. Although this is quite messy in in text chat using the Printer, it displays all the information available in a reasonably formatted manner.
 
 In order to leave a lobby, or remove other clients from the lobby a client can call RemoveFromlobby. By default any client has the permission to kick any other client, so long as they are both in the same lobby.
@@ -121,3 +121,31 @@ else if(input == "#openlobby")
     client.SetLobbyOpen(true);
 }
 ```
+
+Lastly lets also add a way to change the clients name.
+```
+else if(input == "#setname")
+{
+    Printer() << "Enter new name: ";
+    std::getline(std::cin, input);
+    client.SetLobbyName(input);
+}
+```
+Here's an example of all the commands working
+![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample2.png)
+
+# Lobbies on the Server Side
+Most of what happens on the server is behind the scenes, but the current state of lobbies can be checked with GetAllLobbies() or GetLobby(). The server can also remove clients from the lobby with RemoveClientFromLobby().
+
+The server can make use of lobbies by using them as a filter when sending messages, in our example lets change the echoing of messages to the following:
+#### NetServer.cpp
+```
+case NetworkEvent::EventType::MESSAGE:
+{
+    ClientInfo info = server.GetClientInfo(event.senderId);
+    server.SendMessageToAllExcluding(event.data, event.senderId, info.lobbyID);
+    break;
+}
+```
+By passing in the clients lobby as the optional third parameter, the server will only send this message to clients that are in that lobby (SendMessageToAll() also has this filer.) Now running the clients again, while inside a lobby clients can only see chat from other clients.
+![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample3.png)
