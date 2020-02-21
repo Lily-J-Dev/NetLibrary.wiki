@@ -167,4 +167,4 @@ else
 ```
 
 # Summary
-By creating a command list we have showcased the various features available when using lobbies.
+By creating a command list we have showcased the various features available when using lobbies. Obviously this method is not practical for any application, but hopefully it shows how these features would be integrated into a user-friendly graphical interface for managing lobbies.
