@@ -147,7 +147,7 @@ case NetworkEvent::EventType::MESSAGE:
     break;
 }
 ```
-By passing in the clients lobby as the optional third parameter, the server will only send this message to clients that are in that lobby (SendMessageToAll() also has this filer.) Now running the clients again, while inside a lobby clients can only see chat from other clients.
+By passing in the client's lobby as the optional third parameter, the server will only send this message to clients that are in that lobby (SendMessageToAll() also has this filer.) Here is another example, the commands were input top left first, then top right, bottom left, bottom right.
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample3.png)
 In this example we can see that after client 2 closes the lobby, client 4 can no longer see it. Also all messages that are typed can only be seen by other clients in the same lobby.
 
