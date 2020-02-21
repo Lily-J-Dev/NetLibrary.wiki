@@ -66,16 +66,16 @@ To actually read network events the server will need a message pump, which will 
 void NetServer::run()
 {
     using namespace netlib;
-	// while server should not terminate
-	static bool terminate = false;
-	while (!terminate)
-	{
-	    std::queue<NetworkEvent> all_events = server.GetNetworkEvents();
-	    while(!all_events.empty())
+    // while server should not terminate
+    static bool terminate = false;
+    while (!terminate)
+    {
+        std::queue<NetworkEvent> all_events = server.GetNetworkEvents();
+        while(!all_events.empty())
+        {
+            NetworkEvent& event = all_events.front();
+            switch (event.eventType)
             {
-	        NetworkEvent& event = all_events.front();
-	        switch (event.eventType)
-                {
                 case NetworkEvent::EventType::ON_CONNECT:
                 {
                     break;
@@ -91,7 +91,7 @@ void NetServer::run()
             }
             all_events.pop();
         }
-	std::this_thread::sleep_for(std::chrono::milliseconds(10));
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
     }
 }
 ```
