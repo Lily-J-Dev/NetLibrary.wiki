@@ -31,7 +31,7 @@ void NetClient::input()
     }
 }
 ```
-Now when we get a line of input the string is checked against the command #createlobby and if it matches, then a second input is taken to get the name of the lobby and a third for its maximum size. What the call to CreateLobby does is send a request to the server to create a new lobby, then once that request has been processed the client will be added to the lobby. In order to tell when this happens we need to update the message queue and add another case to the switch statement.
+Now when we get a line of input, the string is checked against the command #createlobby and if it matches, then a second input is taken to get the name of the lobby and a third for its maximum size. What the call to CreateLobby does is send a request to the server to create a new lobby, then once that request has been processed the client will be added to the lobby automatically. In order to tell when this happens we need to update the message queue and add another case to the switch statement.
 #### NetClient.cpp
 ```
 case NetworkEvent::EventType::ON_LOBBY_JOIN:
