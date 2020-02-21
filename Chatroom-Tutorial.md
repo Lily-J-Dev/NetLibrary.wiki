@@ -1,4 +1,4 @@
-This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another. The boilerplate code and clion project can be found in the root of this repository in [ChatRoom.zip](https://github.com/Halichoerus/NetLibrary/releases/download/v0.05-alpha/ChatRoom.zip). If the project can't find any of the netlib includes, then follow these steps:
+This page is a tutorial on how this library is used, it explains how to create a simple chatroom where a single server allows multiple clients to type messages to one another. The boilerplate code and clion project can be found here: [ChatRoom.zip](https://github.com/Halichoerus/NetLibrary/releases/download/v0.05-alpha/ChatRoom.zip). If the project can't find any of the netlib includes, then follow these steps:
 1. In Clion go to Tools>CMake>Unload CMake Project.
 2. Open the CMakeLists.txt in the root directory of the project.
 3. Click Load CMake project on the blue bar that should appear at the top of the screen.
