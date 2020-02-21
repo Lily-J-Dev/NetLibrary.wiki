@@ -86,7 +86,7 @@ else if(input == "#getlobbies")
 }
 ```
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample1.png)
-GetAllLobbies returns a vector of every open lobby, then each lobby object has a bunch of information about the lobby, as well as a vector that contains even more information about every client that is currently connected. Although this is quite messy in in text chat using the Printer, it displays all the information available in a reasonably formatted manner.
+GetAllLobbies returns a vector of every open lobby, then each lobby object has a bunch of information about the lobby, as well as a vector that contains even more information about every client that is currently connected. Although this is a little messy in text chat using the Printer, this is an easy way to display all the information available in a reasonably formatted manner.
 
 In order to leave a lobby, or remove other clients from the lobby a client can call RemoveFromlobby. By default any client has the permission to kick any other client, so long as they are both in the same lobby.
 ```
