@@ -149,3 +149,22 @@ case NetworkEvent::EventType::MESSAGE:
 ```
 By passing in the clients lobby as the optional third parameter, the server will only send this message to clients that are in that lobby (SendMessageToAll() also has this filer.) Now running the clients again, while inside a lobby clients can only see chat from other clients.
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample3.png)
+In this example we can see that after client 2 closes the lobby client 4 can no longer see it and that chat is only sent between lobby members. Now that we are using lobbies, we should update the prefix on client messages so it actually uses their name rather than ID.
+#### NetClient.cpp
+```
+else
+{
+    if(client.IsInLobby())
+    {
+        input = client.GetMemberInfo().name + ": " + input;
+    }
+    else
+    {
+        input = std::to_string(client.GetUID()) + ": " + input;
+    }
+    client.SendMessageToServer(input.c_str(), input.size() + 1);
+}
+```
+
+# Summary
+By creating a command list we have showcased the various features available when using lobbies.
