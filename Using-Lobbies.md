@@ -82,7 +82,7 @@ else if(input == "#getlobbies")
                       << (member.ready ? "(READY)" : "(NOT READY)") << std::endl;
         }
     }
-    std::cout << std::endl;
+    Printer() << std::endl;
 }
 ```
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample1.png)
@@ -110,7 +110,7 @@ else if(input == "#!ready")
 }
 ```
 
-Another flag that wasn't listed before is 'open' on the Lobby. A lobby that is open is visible to all clients and anyone can join it. A lobby that is closed is only visible to clients already inside it and new clients cannot join it, additionally if a client disconnects while in a closed lobby, if they reconnect they will automatically re-join the lobby and maintain the same slot they previously had. A useful application for this would be using the slot value in a lobby as a unique ID for players in a game, so a player disconnects and re-connects, they keep the same player ID.
+Another flag that wasn't listed before is 'open' on the Lobby. A lobby that is open is visible to all clients and anyone can join it. A lobby that is closed is only visible to clients already inside it and new clients cannot join it. Additionally if a client disconnects while in a closed lobby, when they reconnect they will automatically re-join the lobby and maintain the same slot they previously had. A useful application for this would be using the slot value in a lobby as a unique ID for players in a game, so if a player disconnects and re-connects, they keep the same player ID.
 ```
 else if(input == "#closelobby")
 {
@@ -149,7 +149,9 @@ case NetworkEvent::EventType::MESSAGE:
 ```
 By passing in the clients lobby as the optional third parameter, the server will only send this message to clients that are in that lobby (SendMessageToAll() also has this filer.) Now running the clients again, while inside a lobby clients can only see chat from other clients.
 ![](https://github.com/Halichoerus/NetLibrary/blob/master/ExampleImages/LobbyExample3.png)
-In this example we can see that after client 2 closes the lobby client 4 can no longer see it and that chat is only sent between lobby members. Now that we are using lobbies, we should update the prefix on client messages so it actually uses their name rather than ID.
+In this example we can see that after client 2 closes the lobby, client 4 can no longer see it. Also all messages that are typed can only be seen by other clients in the same lobby.
+
+Now that we are using lobbies, we should update the prefix on client messages so it actually uses their name rather than ID.
 #### NetClient.cpp
 ```
 else
@@ -167,4 +169,4 @@ else
 ```
 
 # Summary
-By creating a command list we have showcased the various features available when using lobbies. Obviously this method is not practical for any application, but hopefully it shows how these features would be integrated into a user-friendly graphical interface for managing lobbies.
+By creating a command list we have showcased the various features available when using lobbies. Obviously this method is not practical for any real application, but hopefully it shows how these features would be integrated into a user-friendly graphical interface for managing lobbies.
